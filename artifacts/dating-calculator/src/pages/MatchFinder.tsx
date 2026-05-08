@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Users, MapPin, Ruler, DollarSign, Heart, GraduationCap,
   Cigarette, ArrowRight, ArrowLeft, RefreshCcw, Sparkles, Globe, Target,
-  TrendingDown, CheckCircle2
+  TrendingDown, CheckCircle2, Link2, Check, Copy
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -360,6 +360,56 @@ function useCountUp(target: number, duration = 1600): number {
   return count;
 }
 
+// ─── URL Share Encoding ───────────────────────────────────────────────────────
+
+const GENDER_ENC: Record<string, string> = { woman: "w", man: "m", any: "a" };
+const GENDER_DEC: Record<string, string> = { w: "woman", m: "man", a: "any" };
+const SKIN_ENC: Record<string, string> = { any: "a", fair: "f", medium: "m", olive: "o", brown: "b", dark: "d" };
+const SKIN_DEC: Record<string, string> = { a: "any", f: "fair", m: "medium", o: "olive", b: "brown", d: "dark" };
+const EDU_ENC: Record<string, string> = { any: "a", high_school: "hs", some_college: "sc", bachelors: "ba", postgrad: "pg" };
+const EDU_DEC: Record<string, string> = { a: "any", hs: "high_school", sc: "some_college", ba: "bachelors", pg: "postgrad" };
+const SMOKE_ENC: Record<string, string> = { any: "a", non_smoker: "ns", smoker: "s" };
+const SMOKE_DEC: Record<string, string> = { a: "any", ns: "non_smoker", s: "smoker" };
+const REL_ENC: Record<string, string> = { any: "a", serious: "s", casual: "c", marriage: "m" };
+const REL_DEC: Record<string, string> = { a: "any", s: "serious", c: "casual", m: "marriage" };
+
+function encodePrefs(p: Preferences): string {
+  return new URLSearchParams({
+    g: GENDER_ENC[p.seekingGender] ?? "w",
+    a1: String(p.ageMin), a2: String(p.ageMax),
+    c: p.country,
+    h1: String(p.heightMin), h2: String(p.heightMax),
+    i: String(p.incomeMinLocal),
+    s: SKIN_ENC[p.skinTone] ?? "a",
+    e: EDU_ENC[p.education] ?? "a",
+    sm: SMOKE_ENC[p.smoking] ?? "a",
+    r: REL_ENC[p.relationship] ?? "a",
+  }).toString();
+}
+
+function decodePrefs(search: string): Preferences | null {
+  const p = new URLSearchParams(search);
+  if (!p.has("g")) return null;
+  const country = COUNTRIES.some((c) => c.value === p.get("c")) ? p.get("c")! : "worldwide";
+  return {
+    seekingGender: GENDER_DEC[p.get("g") ?? ""] ?? "woman",
+    ageMin: Math.max(18, Math.min(70, parseInt(p.get("a1") ?? "22") || 22)),
+    ageMax: Math.max(19, Math.min(75, parseInt(p.get("a2") ?? "32") || 32)),
+    country,
+    heightMin: Math.max(145, Math.min(218, parseInt(p.get("h1") ?? "155") || 155)),
+    heightMax: Math.max(147, Math.min(220, parseInt(p.get("h2") ?? "175") || 175)),
+    incomeMinLocal: Math.max(0, parseInt(p.get("i") ?? "0") || 0),
+    skinTone: SKIN_DEC[p.get("s") ?? ""] ?? "any",
+    education: EDU_DEC[p.get("e") ?? ""] ?? "any",
+    smoking: SMOKE_DEC[p.get("sm") ?? ""] ?? "any",
+    relationship: REL_DEC[p.get("r") ?? ""] ?? "any",
+  };
+}
+
+function buildShareUrl(p: Preferences): string {
+  return window.location.origin + window.location.pathname + "?" + encodePrefs(p);
+}
+
 // ─── Shared Components ────────────────────────────────────────────────────────
 
 function OptionButton({
@@ -402,17 +452,27 @@ const STEPS = ["Gender", "Age", "Location", "Height", "Income", "Appearance", "L
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function MatchFinder() {
-  useEffect(() => {
-    document.title = "Dating Calculator — Find Your Match & Love Compatibility";
-  }, []);
+  const TOTAL_STEPS = STEPS.length - 1;
 
   const [step, setStep] = useState(0);
   const [prefs, setPrefs] = useState<Preferences>(DEFAULT_PREFS);
   const [result, setResult] = useState<{ count: number; funnel: FunnelStep[] } | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [countrySearch, setCountrySearch] = useState("");
+  const [copied, setCopied] = useState(false);
 
-  const totalSteps = STEPS.length - 1;
+  useEffect(() => {
+    document.title = "Dating Calculator — Find Your Match & Love Compatibility";
+    // Restore shared preferences from URL params
+    const decoded = decodePrefs(window.location.search);
+    if (decoded) {
+      setPrefs(decoded);
+      setResult(calculateMatches(decoded));
+      setStep(TOTAL_STEPS);
+    }
+  }, []);
+
+  const totalSteps = TOTAL_STEPS;
   const progress = (step / totalSteps) * 100;
   const currency = getCurrency(prefs.country);
   const country = COUNTRIES.find((c) => c.value === prefs.country) ?? COUNTRIES[0];
@@ -430,9 +490,12 @@ export default function MatchFinder() {
     if (step === totalSteps - 1) {
       setIsCalculating(true);
       setTimeout(() => {
-        setResult(calculateMatches(prefs));
+        const r = calculateMatches(prefs);
+        setResult(r);
         setIsCalculating(false);
         setStep(totalSteps);
+        // Push share-ready URL so the address bar is shareable immediately
+        window.history.replaceState({}, "", buildShareUrl(prefs));
       }, 1800);
     } else {
       setStep((s) => s + 1);
@@ -440,11 +503,28 @@ export default function MatchFinder() {
   }
 
   function back() {
-    if (step === totalSteps) { setResult(null); setStep(totalSteps - 1); }
-    else setStep((s) => Math.max(0, s - 1));
+    if (step === totalSteps) {
+      setResult(null);
+      setStep(totalSteps - 1);
+      window.history.replaceState({}, "", window.location.pathname);
+    } else {
+      setStep((s) => Math.max(0, s - 1));
+    }
   }
 
-  function reset() { setStep(0); setPrefs(DEFAULT_PREFS); setResult(null); }
+  function reset() {
+    setStep(0);
+    setPrefs(DEFAULT_PREFS);
+    setResult(null);
+    window.history.replaceState({}, "", window.location.pathname);
+  }
+
+  function copyShareLink() {
+    navigator.clipboard.writeText(buildShareUrl(prefs)).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    });
+  }
 
   const stepVariants = { enter: { opacity: 0, x: 40 }, center: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -40 } };
 
@@ -954,6 +1034,46 @@ export default function MatchFinder() {
                       ))}
                     </div>
                   </div>
+
+                  {/* Share Card */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+                    className="rounded-2xl border-2 border-dashed border-primary/30 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 p-4"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 bg-primary/10 rounded-full flex-shrink-0 mt-0.5">
+                        <Link2 className="w-4 h-4 text-primary" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-foreground">Share your result</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 mb-3">
+                          Send this link to friends — it opens with your exact preferences already filled in.
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 min-w-0 flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2">
+                            <Copy className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+                            <span className="text-xs text-muted-foreground truncate font-mono">
+                              {buildShareUrl(prefs).replace(/^https?:\/\//, "")}
+                            </span>
+                          </div>
+                          <Button
+                            size="sm"
+                            onClick={copyShareLink}
+                            data-testid="button-copy-share"
+                            className={`flex-shrink-0 gap-1.5 transition-all duration-300 ${
+                              copied ? "bg-green-600 hover:bg-green-700 text-white" : ""
+                            }`}
+                          >
+                            {copied ? (
+                              <><Check className="w-3.5 h-3.5" /> Copied!</>
+                            ) : (
+                              <><Copy className="w-3.5 h-3.5" /> Copy</>
+                            )}
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
 
                   <div className="flex gap-3">
                     <Button variant="outline" className="flex-1" onClick={back} data-testid="button-back-results">
