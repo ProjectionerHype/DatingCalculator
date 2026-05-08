@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="flex items-center gap-2">
           <Heart className="w-4 h-4 text-primary fill-primary" />
           <span style={{ fontFamily: "'Pacifico', cursive", fontSize: "1.2rem" }}>
-            <span className="text-foreground">Calculator</span><span className="text-primary">.Dating</span>
+            <span className="text-primary">Calculator.Dating</span>
           </span>
         </div>
         <p className="text-muted-foreground text-sm text-center max-w-md">

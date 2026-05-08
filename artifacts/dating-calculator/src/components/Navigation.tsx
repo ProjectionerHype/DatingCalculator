@@ -27,7 +27,7 @@ export default function Navigation() {
             <Heart className="w-5 h-5 text-primary fill-primary" />
           </div>
           <span style={{ fontFamily: "'Pacifico', cursive", fontSize: "1.25rem", letterSpacing: "-0.01em" }}>
-            <span className="text-foreground">Calculator</span><span className="text-primary">.Dating</span>
+            <span className="text-primary">Calculator.Dating</span>
           </span>
         </Link>
 
@@ -83,7 +83,7 @@ export default function Navigation() {
                 <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2">
                   <Heart className="w-5 h-5 text-primary fill-primary" />
                   <span style={{ fontFamily: "'Pacifico', cursive", fontSize: "1.25rem", letterSpacing: "-0.01em" }}>
-            <span className="text-foreground">Calculator</span><span className="text-primary">.Dating</span>
+            <span className="text-primary">Calculator.Dating</span>
           </span>
                 </Link>
                 <div className="flex flex-col gap-2">
