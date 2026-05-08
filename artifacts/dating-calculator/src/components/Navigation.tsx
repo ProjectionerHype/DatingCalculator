@@ -11,8 +11,8 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
-    { href: "/", label: "Love Calculator", icon: Heart },
-    { href: "/find-your-match", label: "Find My Match", icon: Target },
+    { href: "/", label: "Find My Match", icon: Target },
+    { href: "/love-calculator", label: "Love Calculator", icon: Heart },
     { href: "/birthday-compatibility", label: "Birthday Match", icon: CalendarHeart },
     { href: "/anniversary-tracker", label: "Anniversary", icon: Gift },
     { href: "/zodiac-compatibility", label: "Zodiac", icon: Stars },

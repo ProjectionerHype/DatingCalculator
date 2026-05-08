@@ -27,12 +27,12 @@ function Router() {
       <main className="flex-grow pt-16 relative">
         <HeartParticles />
         <Switch>
-          <Route path="/" component={Home} />
+          <Route path="/" component={MatchFinder} />
+          <Route path="/love-calculator" component={Home} />
           <Route path="/birthday-compatibility" component={BirthdayCompatibility} />
           <Route path="/anniversary-tracker" component={AnniversaryTracker} />
           <Route path="/zodiac-compatibility" component={ZodiacCompatibility} />
           <Route path="/love-language-quiz" component={LoveLanguageQuiz} />
-          <Route path="/find-your-match" component={MatchFinder} />
           <Route component={NotFound} />
         </Switch>
       </main>

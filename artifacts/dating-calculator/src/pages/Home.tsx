@@ -25,7 +25,7 @@ function getScoreMessage(score: number) {
 
 export default function Home() {
   useEffect(() => {
-    document.title = "Dating Calculator — Free Love Compatibility Test";
+    document.title = "Love Compatibility Calculator — Free Love Test | Dating Calculator";
   }, []);
 
   const [name1, setName1] = useState("");

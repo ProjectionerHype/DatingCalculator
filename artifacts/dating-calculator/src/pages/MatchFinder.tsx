@@ -403,7 +403,7 @@ const STEPS = ["Gender", "Age", "Location", "Height", "Income", "Appearance", "L
 
 export default function MatchFinder() {
   useEffect(() => {
-    document.title = "Find Your Match — How Many People Match You? | Dating Calculator";
+    document.title = "Dating Calculator — Find Your Match & Love Compatibility";
   }, []);
 
   const [step, setStep] = useState(0);
