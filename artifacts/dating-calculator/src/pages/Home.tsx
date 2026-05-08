@@ -90,7 +90,7 @@ export default function Home() {
             <Heart className="w-8 h-8 text-primary fill-primary" />
           </motion.div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
-            Dating Calculator
+            Dating Calculator – How Many People Fit Your Type?
           </h1>
           <p className="text-lg text-muted-foreground">
             Enter your names to discover your cosmic compatibility score.
