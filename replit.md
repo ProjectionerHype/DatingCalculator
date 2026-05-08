@@ -1,45 +1,68 @@
-# [Project name]
+# Dating Calculator
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A professional, SEO-optimized dating calculator web app with romantic UI, love compatibility tools, zodiac matching, and anniversary tracking — built to rank on Google.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/dating-calculator run dev` — run the frontend (port assigned via PORT env)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React 19 + Vite + Tailwind CSS v4
+- Routing: wouter
+- Animations: framer-motion
+- Forms: react-hook-form + zod
+- Date utilities: date-fns
+- Icons: lucide-react
+- Theming: next-themes (dark mode)
+- API: Express 5 (currently unused by frontend — all logic is client-side)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/dating-calculator/` — main frontend app
+- `artifacts/dating-calculator/src/pages/` — all page components
+- `artifacts/dating-calculator/src/components/` — shared components (Navigation, Footer, HeartParticles)
+- `artifacts/dating-calculator/index.html` — HTML shell with full SEO meta tags + JSON-LD
+- `artifacts/dating-calculator/public/robots.txt` — robots file
+- `artifacts/dating-calculator/public/sitemap.xml` — sitemap for all 5 pages
+- `artifacts/api-server/` — shared Express API server (health check only)
+
+## Pages
+
+| Route | Purpose |
+|-------|---------|
+| `/` | Love Compatibility Calculator (name-based, deterministic algorithm) |
+| `/birthday-compatibility` | Birthday + zodiac + numerology compatibility |
+| `/anniversary-tracker` | Days together, milestones, love age |
+| `/zodiac-compatibility` | Full 12-sign compatibility matrix |
+| `/love-language-quiz` | 15-question quiz to find your love language |
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- All calculator logic is pure client-side (no backend calls needed) — fast, private, works offline
+- Deterministic love score: same names always produce the same score (hash-based)
+- Full SEO implementation: unique titles per page via document.title, JSON-LD structured data, sitemap, robots.txt, canonical URLs, Open Graph + Twitter Card tags
+- Romantic color palette: rose pinks, deep reds, champagne golds — defined as CSS custom properties for full theme consistency
+- Playfair Display + Lato Google Fonts loaded via index.html preconnect for performance
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A fun, shareable dating calculator with 5 tools: love compatibility by name, birthday compatibility with zodiac/numerology, relationship anniversary tracker, zodiac sign compatibility guide, and a love language quiz. Designed to rank on Google for keywords like "dating calculator", "love compatibility test", "zodiac compatibility".
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Romantic dating vibes: rose pinks, deep reds, champagne gold palette
+- SEO is a priority — designed to rank on Google
+- Easy to use, very attractive UI
+- No emojis in the UI (uses icons instead)
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Google Fonts @import must be the VERY FIRST line in index.css (before tailwind imports)
+- CSS custom properties use space-separated HSL values without the hsl() wrapper
+- All React hooks imported from "react" — do not import from wouter or other libs
+- Do not add explicit React imports — JSX transformer handles it automatically
