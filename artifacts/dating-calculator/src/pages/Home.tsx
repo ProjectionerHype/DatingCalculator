@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Sparkles, ArrowRight, Share2, RefreshCcw, Stars } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,9 +25,14 @@ function getScoreMessage(score: number) {
 }
 
 export default function Home() {
-  useEffect(() => {
-    document.title = "Love Compatibility Calculator — Free Love Test | Dating Calculator";
-  }, []);
+  useSEO({
+    title: "Love Compatibility Calculator by Name — Free Love Test | Calculator.Dating",
+    description: "Test love compatibility by name instantly! Enter two names and get a detailed love score with personality insights. Free name-based love calculator — try it now!",
+    keywords: "love compatibility calculator, love calculator by name, love test, name compatibility, love score, love meter, couple compatibility, soulmate calculator, free love test, love percentage",
+    canonical: "https://calculator.dating/love-calculator",
+    ogTitle: "Love Compatibility Calculator — Free Love Test by Name",
+    ogDescription: "Enter two names and discover your love compatibility score instantly. Free love calculator with detailed personality insights.",
+  });
 
   const [name1, setName1] = useState("");
   const [name2, setName2] = useState("");

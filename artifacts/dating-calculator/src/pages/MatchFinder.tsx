@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users, MapPin, Ruler, DollarSign, Heart, GraduationCap,
@@ -452,6 +453,15 @@ const STEPS = ["Gender", "Age", "Location", "Height", "Income", "Appearance", "L
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function MatchFinder() {
+  useSEO({
+    title: "Find Your Match Calculator — How Many People Fit Your Type? | Calculator.Dating",
+    description: "Discover how many people in your country match your ideal partner. Set age, location, height, income & lifestyle preferences for an instant worldwide estimate. Free!",
+    keywords: "find your match, match calculator, how many people match me, ideal partner calculator, dating calculator, find my match, soulmate finder, partner calculator, how many singles",
+    canonical: "https://calculator.dating/",
+    ogTitle: "Find Your Match — How Many People Fit Your Type?",
+    ogDescription: "Set your ideal partner preferences and instantly see how many people in the world match. Free dating calculator.",
+  });
+
   const TOTAL_STEPS = STEPS.length - 1;
 
   const [step, setStep] = useState(0);
@@ -462,7 +472,7 @@ export default function MatchFinder() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    document.title = "Dating Calculator — Find Your Match & Love Compatibility";
+    // page-level SEO handled by useSEO below
     // Restore shared preferences from URL params
     const decoded = decodePrefs(window.location.search);
     if (decoded) {

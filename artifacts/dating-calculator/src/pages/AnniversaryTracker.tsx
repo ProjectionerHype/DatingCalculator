@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { Gift, Calendar, Heart, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,9 +7,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { parseISO, differenceInDays, differenceInMonths, differenceInYears, addYears, differenceInWeeks, isAfter } from "date-fns";
 
 export default function AnniversaryTracker() {
-  useEffect(() => {
-    document.title = "Anniversary Tracker — Dating Calculator";
-  }, []);
+  useSEO({
+    title: "Anniversary Calculator — How Long Have We Been Together? | Calculator.Dating",
+    description: "Calculate how long you've been together in days, weeks, and months. Track your love milestones, next anniversary date, and relationship age. Free anniversary calculator!",
+    keywords: "anniversary calculator, how long have we been together, relationship anniversary, days together calculator, couple anniversary tracker, relationship duration, love anniversary, months together calculator",
+    canonical: "https://calculator.dating/anniversary-tracker",
+    ogTitle: "Anniversary Calculator — How Long Have You Been Together?",
+    ogDescription: "Find out exactly how many days, weeks, and months you've been together. Track your relationship milestones and next anniversary. Free!",
+  });
 
   const [startDate, setStartDate] = useState("");
   const [result, setResult] = useState<any>(null);

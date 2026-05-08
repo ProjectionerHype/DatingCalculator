@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { ClipboardList, Heart, ArrowRight, Share2, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -67,9 +68,14 @@ const RESULTS = {
 };
 
 export default function LoveLanguageQuiz() {
-  useEffect(() => {
-    document.title = "Love Language Quiz — Dating Calculator";
-  }, []);
+  useSEO({
+    title: "Love Language Quiz — Discover Your Love Language in 15 Questions | Calculator.Dating",
+    description: "Take our free 15-question love language quiz. Find out if your love language is Words of Affirmation, Acts of Service, Gifts, Quality Time, or Physical Touch. Instant results!",
+    keywords: "love language quiz, what is my love language, love language test, 5 love languages, love language calculator, words of affirmation, physical touch, quality time, acts of service, receiving gifts, love language for couples",
+    canonical: "https://calculator.dating/love-language-quiz",
+    ogTitle: "Love Language Quiz — Discover Your Love Language",
+    ogDescription: "15 questions to reveal your primary love language. Are you Words of Affirmation, Physical Touch, Quality Time, Acts of Service, or Gifts? Find out free!",
+  });
 
   const [started, setStarted] = useState(false);
   const [currentQ, setCurrentQ] = useState(0);

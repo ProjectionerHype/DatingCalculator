@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { CalendarHeart, Sparkles, Star, Calendar, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -53,9 +54,14 @@ function getZodiacCompatibility(sign1: string, sign2: string) {
 }
 
 export default function BirthdayCompatibility() {
-  useEffect(() => {
-    document.title = "Birthday Compatibility Calculator — Dating Calculator";
-  }, []);
+  useSEO({
+    title: "Birthday Compatibility Calculator — Zodiac & Numerology Love Match | Calculator.Dating",
+    description: "Calculate birthday compatibility for couples. Discover your zodiac love match, life path numbers, and numerology compatibility score instantly. Free birthday compatibility test!",
+    keywords: "birthday compatibility, birthday love test, zodiac compatibility calculator, numerology compatibility, life path number compatibility, birth date compatibility, horoscope match, couple birthday match",
+    canonical: "https://calculator.dating/birthday-compatibility",
+    ogTitle: "Birthday Compatibility Calculator — Zodiac & Numerology",
+    ogDescription: "Enter two birthdays to get your zodiac love match, life path numbers, and numerology compatibility score. Free and instant!",
+  });
 
   const [date1, setDate1] = useState("");
   const [date2, setDate2] = useState("");

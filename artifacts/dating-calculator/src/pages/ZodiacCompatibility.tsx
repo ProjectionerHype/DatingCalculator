@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion } from "framer-motion";
 import { Stars, Sparkles, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,9 +35,14 @@ function generateZodiacStats(sign1: string, sign2: string) {
 }
 
 export default function ZodiacCompatibility() {
-  useEffect(() => {
-    document.title = "Zodiac Compatibility Guide — Dating Calculator";
-  }, []);
+  useSEO({
+    title: "Zodiac Compatibility Chart — All 12 Signs Love Match | Calculator.Dating",
+    description: "Explore the complete 12-sign zodiac compatibility chart. Find your best and worst star sign love matches — Aries, Taurus, Gemini, Cancer, Leo, Virgo, and all signs. Free astrology guide!",
+    keywords: "zodiac compatibility, zodiac love match, horoscope compatibility, star sign compatibility, astrology love compatibility, zodiac chart, best zodiac matches, aries compatibility, scorpio compatibility, cancer compatibility, zodiac couples",
+    canonical: "https://calculator.dating/zodiac-compatibility",
+    ogTitle: "Zodiac Compatibility Chart — All 12 Signs Love Match",
+    ogDescription: "Discover which zodiac signs are most compatible with yours. Full 12-sign compatibility matrix with detailed insights. Free astrology love guide.",
+  });
 
   const [sign1, setSign1] = useState<string>("");
   const [sign2, setSign2] = useState<string>("");
