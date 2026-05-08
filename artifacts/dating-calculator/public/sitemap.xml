@@ -1,33 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://datingcalculator.replit.app/</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://calculator.dating/</loc>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <lastmod>2026-05-08</lastmod>
   </url>
   <url>
-    <loc>https://datingcalculator.replit.app/love-calculator</loc>
+    <loc>https://calculator.dating/love-calculator</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <lastmod>2026-05-08</lastmod>
   </url>
   <url>
-    <loc>https://datingcalculator.replit.app/birthday-compatibility</loc>
+    <loc>https://calculator.dating/birthday-compatibility</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.90</priority>
+    <lastmod>2026-05-08</lastmod>
   </url>
   <url>
-    <loc>https://datingcalculator.replit.app/anniversary-tracker</loc>
+    <loc>https://calculator.dating/zodiac-compatibility</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.90</priority>
+    <lastmod>2026-05-08</lastmod>
   </url>
   <url>
-    <loc>https://datingcalculator.replit.app/zodiac-compatibility</loc>
+    <loc>https://calculator.dating/anniversary-tracker</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
+    <lastmod>2026-05-08</lastmod>
   </url>
   <url>
-    <loc>https://datingcalculator.replit.app/love-language-quiz</loc>
+    <loc>https://calculator.dating/love-language-quiz</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <lastmod>2026-05-08</lastmod>
   </url>
 </urlset>

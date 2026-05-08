@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://datingcalculator.replit.app/sitemap.xml
+# Block any development or private paths
+Disallow: /src/
+Disallow: /__vite/
+Disallow: /@/
+
+# Sitemap location
+Sitemap: https://calculator.dating/sitemap.xml
