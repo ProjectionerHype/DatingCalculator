@@ -454,7 +454,7 @@ const STEPS = ["Gender", "Age", "Location", "Height", "Income", "Appearance", "L
 
 export default function MatchFinder() {
   useSEO({
-    title: "Find Your Match Calculator — How Many People Fit Your Type? | Calculator.Dating",
+    title: "Dating Calculator – How Many People Fit Your Type?",
     description: "Discover how many people in your country match your ideal partner. Set age, location, height, income & lifestyle preferences for an instant worldwide estimate. Free!",
     keywords: "find your match, match calculator, how many people match me, ideal partner calculator, dating calculator, find my match, soulmate finder, partner calculator, how many singles",
     canonical: "https://calculator.dating/",
@@ -562,7 +562,7 @@ export default function MatchFinder() {
             className="inline-flex items-center justify-center p-3 bg-primary/10 rounded-full">
             <Target className="w-8 h-8 text-primary" />
           </motion.div>
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground">Find Your Match</h1>
+          <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground">Dating Calculator – How Many People Fit Your Type?</h1>
           <p className="text-muted-foreground text-sm">Describe your ideal partner — we'll estimate how many exist.</p>
         </div>
 
