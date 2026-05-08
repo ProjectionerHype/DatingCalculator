@@ -6,7 +6,9 @@ export default function Footer() {
       <div className="container mx-auto px-4 flex flex-col items-center justify-center gap-4">
         <div className="flex items-center gap-2">
           <Heart className="w-4 h-4 text-primary fill-primary" />
-          <span className="font-serif font-semibold text-lg">Dating Calculator</span>
+          <span style={{ fontFamily: "'Pacifico', cursive", fontSize: "1.2rem" }}>
+            <span className="text-foreground">Calculator</span><span className="text-primary">.Dating</span>
+          </span>
         </div>
         <p className="text-muted-foreground text-sm text-center max-w-md">
           Discover the magic of love with our fun, beautiful, and romantic relationship tools. Share your results with your loved ones!

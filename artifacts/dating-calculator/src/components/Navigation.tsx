@@ -26,7 +26,9 @@ export default function Navigation() {
           <div className="bg-primary/10 p-2 rounded-full group-hover:bg-primary/20 transition-colors">
             <Heart className="w-5 h-5 text-primary fill-primary" />
           </div>
-          <span className="text-foreground" style={{ fontFamily: "'Dancing Script', cursive", fontWeight: 700, fontSize: "1.35rem" }}>Dating Calculator</span>
+          <span style={{ fontFamily: "'Pacifico', cursive", fontSize: "1.25rem", letterSpacing: "-0.01em" }}>
+            <span className="text-foreground">Calculator</span><span className="text-primary">.Dating</span>
+          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -80,7 +82,9 @@ export default function Navigation() {
               <div className="flex flex-col gap-6 mt-6">
                 <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2">
                   <Heart className="w-5 h-5 text-primary fill-primary" />
-                  <span className="text-foreground" style={{ fontFamily: "'Dancing Script', cursive", fontWeight: 700, fontSize: "1.35rem" }}>Dating Calculator</span>
+                  <span style={{ fontFamily: "'Pacifico', cursive", fontSize: "1.25rem", letterSpacing: "-0.01em" }}>
+            <span className="text-foreground">Calculator</span><span className="text-primary">.Dating</span>
+          </span>
                 </Link>
                 <div className="flex flex-col gap-2">
                   {links.map((link) => {
