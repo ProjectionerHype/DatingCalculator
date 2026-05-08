@@ -16,6 +16,7 @@ import BirthdayCompatibility from "@/pages/BirthdayCompatibility";
 import AnniversaryTracker from "@/pages/AnniversaryTracker";
 import ZodiacCompatibility from "@/pages/ZodiacCompatibility";
 import LoveLanguageQuiz from "@/pages/LoveLanguageQuiz";
+import MatchFinder from "@/pages/MatchFinder";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ function Router() {
           <Route path="/anniversary-tracker" component={AnniversaryTracker} />
           <Route path="/zodiac-compatibility" component={ZodiacCompatibility} />
           <Route path="/love-language-quiz" component={LoveLanguageQuiz} />
+          <Route path="/find-your-match" component={MatchFinder} />
           <Route component={NotFound} />
         </Switch>
       </main>

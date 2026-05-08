@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Heart, CalendarHeart, Gift, Stars, ClipboardList, Moon, Sun, Menu } from "lucide-react";
+import { Heart, CalendarHeart, Gift, Stars, ClipboardList, Moon, Sun, Menu, Target } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -12,6 +12,7 @@ export default function Navigation() {
 
   const links = [
     { href: "/", label: "Love Calculator", icon: Heart },
+    { href: "/find-your-match", label: "Find My Match", icon: Target },
     { href: "/birthday-compatibility", label: "Birthday Match", icon: CalendarHeart },
     { href: "/anniversary-tracker", label: "Anniversary", icon: Gift },
     { href: "/zodiac-compatibility", label: "Zodiac", icon: Stars },
